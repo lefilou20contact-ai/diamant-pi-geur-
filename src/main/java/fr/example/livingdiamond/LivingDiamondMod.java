@@ -102,8 +102,7 @@ public class LivingDiamondMod implements ModInitializer {
 
         static Task create(ServerLevel level, ServerPlayer player, BlockPos origin) {
             EntityType<?> allayType = BuiltInRegistries.ENTITY_TYPE
-                    .get(Identifier.withDefaultNamespace("allay"))
-                    .orElse(null);
+                    .getValue(Identifier.withDefaultNamespace("allay"));
             if (allayType == null) {
                 return null;
             }
