@@ -222,7 +222,9 @@ public final class LivingDiamondPlugin extends JavaPlugin implements Listener {
             }
 
             if (ticks - phaseStart > 30) {
-                player.teleport(hole.clone().setY(playerLocation.getY()));
+                Location teleportLocation = hole.clone();
+                teleportLocation.setY(playerLocation.getY());
+                player.teleport(teleportLocation);
                 phase = Phase.FAREWELL;
                 phaseStart = ticks;
                 return;
@@ -231,7 +233,7 @@ public final class LivingDiamondPlugin extends JavaPlugin implements Listener {
             Vector toHole = hole.toVector().setY(playerLocation.toVector().getY())
                     .subtract(playerLocation.toVector());
             toHole.setY(0.0);
-            if (toHole.lengthSqr() > 1.0E-4) {
+            if (toHole.lengthSquared() > 1.0E-4) {
                 Vector horizontal = toHole.normalize().multiply(0.28);
                 player.setVelocity(new Vector(horizontal.getX(),
                         player.getVelocity().getY(), horizontal.getZ()));
