@@ -1,0 +1,7 @@
+name: LivingDiamond
+version: '1.0.0'
+main: fr.example.livingdiamond.LivingDiamondPlugin
+api-version: '26.3'
+description: Quand tu mines un diamant, il prend vie et te piège.
+authors:
+  - Toi

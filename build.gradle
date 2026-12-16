@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'java'
 }
 
 group = project.maven_group
@@ -9,18 +9,16 @@ base {
     archivesName = project.archives_base_name
 }
 
-loom {
-    mods {
-        "livingdiamond" {
-            sourceSet sourceSets.main
-        }
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
     }
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "io.papermc.paper:paper-api:${project.paper_api_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -29,8 +27,5 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
     withSourcesJar()
 }
