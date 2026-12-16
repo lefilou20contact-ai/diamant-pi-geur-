@@ -7,15 +7,17 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.allay.Allay;
@@ -50,7 +52,8 @@ public class LivingDiamondMod implements ModInitializer {
             if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer sp)) {
                 return true;
             }
-            if (!state.is(BlockTags.DIAMOND_ORES) || level.getRandom().nextDouble() >= CHANCE) {
+            if (!(state.is(Blocks.DIAMOND_ORE) || state.is(Blocks.DEEPSLATE_DIAMOND_ORE))
+                    || level.getRandom().nextDouble() >= CHANCE) {
                 return true;
             }
 
@@ -98,14 +101,19 @@ public class LivingDiamondMod implements ModInitializer {
         }
 
         static Task create(ServerLevel level, ServerPlayer player, BlockPos origin) {
-            Allay diamond = EntityType.ALLAY.create(level, EntitySpawnReason.COMMAND);
-            if (diamond == null) {
+            EntityType<?> allayType = BuiltInRegistries.ENTITY_TYPE
+                    .get(ResourceLocation.withDefaultNamespace("allay"))
+                    .orElse(null);
+            if (allayType == null) {
+                return null;
+            }
+            Entity entity = allayType.create(level, EntitySpawnReason.COMMAND);
+            if (!(entity instanceof Allay diamond)) {
                 return null;
             }
             diamond.snapTo(origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, 0, 0);
             diamond.setNoAi(true);
             diamond.setNoGravity(true);
-            diamond.setInvulnerable(true);
             diamond.setSilent(true);
             diamond.setPersistenceRequired();
             diamond.setCustomName(Component.literal("Diamant vivant"));
