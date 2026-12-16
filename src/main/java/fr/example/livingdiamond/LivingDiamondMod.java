@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -102,7 +102,7 @@ public class LivingDiamondMod implements ModInitializer {
 
         static Task create(ServerLevel level, ServerPlayer player, BlockPos origin) {
             EntityType<?> allayType = BuiltInRegistries.ENTITY_TYPE
-                    .get(ResourceLocation.withDefaultNamespace("allay"))
+                    .get(Identifier.withDefaultNamespace("allay"))
                     .orElse(null);
             if (allayType == null) {
                 return null;
